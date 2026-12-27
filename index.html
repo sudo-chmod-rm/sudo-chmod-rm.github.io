@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gage Smith, mechanical engineering portfolio</title>
+    <meta name="description" content="Projects by Gage Smith, mechanical engineering student at UW Tacoma, looking for an internship." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Gage Smith, mechanical engineering portfolio" />
+    <meta property="og:description" content="Projects by Gage Smith, mechanical engineering student at UW Tacoma, looking for an internship." />
+    <!-- VITE_SITE is in .env. LinkedIn and messages only show the picture once it holds the full web address. -->
+    <meta property="og:url" content="%VITE_SITE%" />
+    <meta property="og:image" content="%VITE_SITE%share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gage Smith, mechanical engineering portfolio, beside a white 3D model of a gear train." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1238b8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script>
+      // without WebGL the page keeps its still picture of the gears
+      if (document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('live')
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header id="top" class="cover">
+      <img class="still" src="/gears.webp" width="1440" height="900" alt="" />
+      <canvas id="gears" role="img" aria-label="White 3D model of the eight-gear train. Drag a gear to turn it."></canvas>
+      <h1>Gage Smith</h1>
+      <nav class="links" aria-label="Contact">
+        <a href="mailto:pf.gagesmith@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/gagesmithmech/">LinkedIn</a>
+        <a href="https://github.com/sudo-chmod-rm">GitHub</a>
+      </nav>
+      <nav class="contents" aria-label="On this page">
+        <p>Projects</p>
+        <a href="#gear-train">Four-Stage Gear Train</a>
+        <a href="#guillotine">Rocket Fin Guillotine</a>
+        <a href="#multitool">Machined Multitool And Plumb Bob</a>
+        <a href="#engine">Engine Sound Analysis</a>
+        <a href="#flow">Dye Flow Testing And CFD</a>
+        <a href="#rocketry">Club Rocketry</a>
+        <p>Working On Now</p>
+        <a href="#database">Cooling Component Database</a>
+        <a href="#fsae">Formula SAE Powertrain</a>
+      </nav>
+      <p class="intro">Mechanical engineering student at UW Tacoma, looking for an internship.</p>
+      <p class="turn"><span>Drag any gear, or</span><button id="turn" type="button">Turn the gears</button></p>
+    </header>
+
+    <main>
+      <div class="chapter">
+        <header class="part">
+          <h2>Projects</h2>
+          <button class="spin" type="button" aria-pressed="true" aria-label="Spin the gear drawing"><pre aria-hidden="true"></pre></button>
+        </header>
+        <nav class="bar" aria-label="Projects">
+          <span aria-hidden="true">Projects</span>
+          <div class="pick">
+            <button class="here" type="button" aria-expanded="false" aria-controls="projects-menu">Gear Train</button>
+            <div class="menu" id="projects-menu">
+              <a href="#gear-train" aria-current="true">Gear Train</a>
+              <a href="#guillotine">Rocket Fin Guillotine</a>
+              <a href="#multitool">Multitool</a>
+              <a href="#engine">Engine Sound</a>
+              <a href="#flow">Dye Flow</a>
+              <a href="#rocketry">Club Rocketry</a>
+            </div>
+          </div>
+        </nav>
+
+      <section id="gear-train">
+        <h3>Four-stage gear train for a humanoid robot joint</h3>
+        <dl>
+          <div><dt>My part</dt><dd>MATLAB sizing script. Gear modeling, shared with a teammate.</dd></div>
+          <div><dt>Team</dt><dd>10 people</dd></div>
+          <div><dt>When</dt><dd>March to June 2026</dd></div>
+          <div><dt>Tools</dt><dd>MATLAB, SolidWorks</dd></div>
+        </dl>
+        <div class="body">
+          <p class="lead">A robot joint needs slow, strong rotation from a fast input. Our train takes 4000 rpm down to about 50 rpm at 100 W. That is a 79.3 to 1 reduction, within 1% of the 80 to 1 target.</p>
+          <p>I wrote the script that finds the smallest pinion that avoids tooth interference and works out the pitch diameters. The model at the top of this page uses our CAD files, spread out so every stage shows. Turn the largest gear a little and watch how far the smallest one goes.</p>
+          <p>The team built the whole joint, 3D-printed in PLA and turned by a hand crank. It is 15.3 inches long, weighs 4.8 pounds and cost $100.79.</p>
+          <table>
+            <caption>How each stage slows the train</caption>
+            <thead><tr><th scope="col">Stage</th><th scope="col">Pinion</th><th scope="col">Gear</th><th scope="col">Speed after</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">First</th><td>16 teeth</td><td>57 teeth</td><td>1123 rpm</td></tr>
+              <tr><th scope="row">Second</th><td>16 teeth</td><td>45 teeth</td><td>399 rpm</td></tr>
+              <tr><th scope="row">Third</th><td>16 teeth</td><td>45 teeth</td><td>142 rpm</td></tr>
+              <tr><th scope="row">Fourth</th><td>16 teeth</td><td>45 teeth</td><td>50 rpm</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="model" id="gearbox">
+          <canvas tabindex="0" role="img" aria-label="3D model of the finished elbow gearbox: a long housing with a hand crank at one end and a hinged forearm at the other. Inside, eight colored gears run on five shafts. Arrow keys turn it."></canvas>
+          <div class="handles">
+            <button type="button">Take it apart</button>
+            <p>The finished elbow joint, with each stage’s gears in the color we printed them. Drag to turn it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="guillotine" class="pale">
+        <h3>Rocket fin guillotine</h3>
+        <dl>
+          <div><dt>My part</dt><dd>V2 redesign, including the upper support bar holders, modeled in Onshape</dd></div>
+          <div><dt>Team</dt><dd>3 students, Student Association for Mechanical Engineering</dd></div>
+          <div><dt>When</dt><dd>January to April 2026</dd></div>
+        </dl>
+        <div class="body">
+          <p class="lead">This jig holds rocket fins in line while they’re attached. Seniors designed the first version. I took it on the next quarter and developed V2.</p>
+          <p>The top of the frame could shift, so V2 adds a support bar across it, seated in slotted holders I designed. A design review found that my first holder would hit the sliding backplate, so I revised it to restore the clearance. Teammates laser-cut the wooden frame and 3D-printed the corner connectors.</p>
+        </div>
+        <div class="model" id="jig">
+          <div class="versions">
+            <figure>
+              <figcaption><h4>V1<span class="loose">, the starting point</span></h4><p class="loose">The seniors’ design from the previous quarter</p></figcaption>
+              <canvas data-model="guillotine-v1" data-raise="13" tabindex="0" role="img" aria-label="3D model of V1: two wooden end plates on corner feet, joined by two low rails and two long L-shaped bars. Drag it, or use the left and right arrow keys, to turn both versions."></canvas>
+            </figure>
+            <div class="split" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Enlarge V1 or V2" aria-valuemin="28" aria-valuemax="72" aria-valuenow="50" aria-valuetext="Same size"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" /></svg></div>
+            <figure>
+              <figcaption><h4>V2<span class="loose">, my redesign</span></h4><p class="loose">A shorter frame with a top support bar. My holders are blue.</p></figcaption>
+              <canvas data-model="guillotine-v2" data-raise="0" tabindex="0" role="img" aria-label="3D model of V2: a shorter frame with a support bar across the top, held by blue slotted holders. Drag it, or use the left and right arrow keys, to turn both versions."></canvas>
+            </figure>
+          </div>
+          <div class="handles">
+            <label>Slide the backplates <input id="slide" type="range" min="0" max="128" value="128" /></label>
+            <button id="apart" type="button">Take them apart</button>
+            <p>Drag either one to turn both.<span class="wide"> Pull the divider to enlarge one; at the middle they’re the same scale.</span></p>
+          </div>
+        </div>
+        <div class="photos">
+          <figure><img src="/guillotine-frame.webp" width="1340" height="1100" loading="lazy" alt="The finished wooden frame on a classroom table, joined by dark blue printed connectors, with rocket bodies behind it." /><figcaption>The finished V2 frame</figcaption></figure>
+          <figure><img src="/guillotine-holder.webp" width="1200" height="942" loading="lazy" alt="Close-up of a printed holder at the top of the frame, with a wooden bar seated in its slot." /><figcaption>A top holder with its support bar</figcaption></figure>
+          <figure><img src="/guillotine-corner.webp" width="1200" height="942" loading="lazy" alt="Close-up of a printed foot joining two wooden panels, with a wing nut in the slot above." /><figcaption>A foot, and the wing nut that locks a backplate</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="multitool">
+        <h3>Machined multitool and plumb bob</h3>
+        <dl>
+          <div><dt>My part</dt><dd>Machining, inspection, and <span class="keep">G-code</span> for one component</dd></div>
+          <div><dt>When</dt><dd>March to June 2026</dd></div>
+          <div><dt>Made with</dt><dd>Mill, lathe, waterjet-cut blank</dd></div>
+          <div><dt>Measured with</dt><dd>Calipers, gauge pins, micrometer, dial indicator</dd></div>
+        </dl>
+        <div class="body">
+          <p class="statement">I inspected 28 features. Several missed tolerance, and I found out why.</p>
+          <dl class="finding">
+            <div><dt>What was wrong</dt><dd>Holes ran oversize.</dd></div>
+            <div><dt>The cause</dt><dd>Drilling.</dd></div>
+            <div><dt>The fix</dt><dd>Reaming.</dd></div>
+          </dl>
+          <p>The multitool is three aluminum parts: a jaw from a waterjet blank and two milled arms. The jaw is cut to half its thickness at the pivot, so two of them cross like pliers, with an arm on each. The plumb bob was turned on a lathe.</p>
+        </div>
+        <div class="model" id="tools">
+          <div class="pair">
+            <figure><canvas data-model="multitool" tabindex="0" role="img" aria-label="3D model of the multitool: two crossed aluminum jaws on a pivot bolt, with a screwdriver arm and a bottle opener arm. Arrow keys turn it."></canvas><figcaption>Multitool</figcaption></figure>
+            <figure><canvas data-model="plumb-bob" tabindex="0" role="img" aria-label="3D model of the plumb bob: a hexagonal steel bar with a turned point below and a round, drilled end on top. Arrow keys turn it."></canvas><figcaption>Plumb bob</figcaption></figure>
+          </div>
+          <div class="handles">
+            <button type="button">Take it apart</button>
+            <p>Drag either one to turn it. The bolt, nut and screws are stand-ins sized to the holes.</p>
+          </div>
+        </div>
+        <div class="photos row">
+          <figure><img src="/tools-gauge-pin.webp" width="900" height="1200" loading="lazy" alt="A gloved hand holding the aluminum jaw with a steel gauge pin through the hole at its end, above a red case of gauge pins." /><figcaption>A gauge pin in the jaw’s end hole</figcaption></figure>
+          <figure><img src="/tools-micrometer.webp" width="900" height="1200" loading="lazy" alt="A digital micrometer reading 0.8594 inches across the round end of a hexagonal steel bar." /><figcaption>Measuring the turned end with a micrometer</figcaption></figure>
+          <figure><img src="/tools-plumb-bob.webp" width="900" height="1200" loading="lazy" alt="The finished steel plumb bob held in one hand, with a turned point and a round end." /><figcaption>The finished plumb bob</figcaption></figure>
+          <figure><img src="/tools-lab.webp" width="810" height="1080" loading="lazy" alt="Gage in clear safety glasses in the lab." /><figcaption>Two midterms in with no caffeine</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="engine" class="blue">
+        <h3>Engine sound analysis</h3>
+        <dl>
+          <div><dt>Engine</dt><dd>1998 Honda Accord, 4 cylinders</dd></div>
+          <div><dt>When</dt><dd>January to March 2026</dd></div>
+          <div><dt>Recorded with</dt><dd>A phone, at 48 kHz</dd></div>
+          <div><dt>Tools</dt><dd>Python, FFT</dd></div>
+        </dl>
+        <div class="body">
+          <p class="lead">I worked out how fast an engine was turning from a phone recording. At idle the strongest tone is 55 Hz. A 4-cylinder engine fires twice per turn, so that is 1,650 rpm: a fast idle from a cold start.</p>
+          <div class="spectrum">
+            <div class="controls">
+              <div role="group" aria-label="Recording"><button type="button" data-run="idle" aria-pressed="true">Idle</button><button type="button" data-run="revving" aria-pressed="false">Revving</button></div>
+              <button id="play" type="button">Play the recording</button>
+              <output id="reading">Strongest at 55 Hz</output>
+            </div>
+            <div class="plot" id="plot" role="slider" tabindex="0" aria-label="Loudness by frequency. Idle is strongest at 55 Hz, revving at 133 Hz. Arrow keys read each frequency.">
+              <svg viewBox="0 0 385 60" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 20H385M0 40H385" /><path id="curve" /></svg>
+              <i id="cursor" hidden></i>
+              <b style="top: 0">0 dB</b><b style="top: 33.33%">−20</b><b style="top: 66.67%">−40</b>
+            </div>
+            <p class="axis" aria-hidden="true"><span style="left: 22.08%">100</span><span style="left: 48.05%">200</span><span style="left: 74.03%">300</span><span style="left: 100%">400 Hz</span></p>
+          </div>
+          <p>Loudness is shown relative to each recording’s own strongest tone.</p>
+          <p><a href="engine-sound-paper.pdf">Read my paper (PDF)</a></p>
+        </div>
+      </section>
+
+      <section id="flow">
+        <h3>Dye flow testing and CFD</h3>
+        <dl>
+          <div><dt>My part</dt><dd>I ran the dye flow tests</dd></div>
+          <div><dt>Team</dt><dd>4 people. The CFD was team work.</dd></div>
+          <div><dt>When</dt><dd>January to March 2026</dd></div>
+        </dl>
+        <div class="body">
+          <p class="lead">Which of three projectile shapes leaves the thinnest wake? The most tapered one, shape A. In our CFD it had 60% lower drag in water than the bluntest shape.</p>
+          <p>Blocked nozzles were making the dye uneven, so I flushed them before collecting any results.</p>
+        </div>
+        <div class="tests">
+          <p class="head" aria-hidden="true"><span>Dye in the water tank</span><span>Velocity in CFD</span></p>
+          <figure><img src="/dye-a.webp" width="751" height="314" loading="lazy" alt="Dye test of shape A, long and tapered. The dye closes smoothly behind it." /><img src="/cfd-a.webp" width="716" height="396" loading="lazy" alt="CFD of shape A. The slow region behind it is narrow." /><figcaption>Shape A</figcaption></figure>
+          <figure><img src="/dye-b.webp" width="751" height="314" loading="lazy" alt="Dye test of shape B, short with a flat back. The dye breaks up behind it." /><img src="/cfd-b.webp" width="716" height="396" loading="lazy" alt="CFD of shape B. The slow region behind it is wide and long." /><figcaption>Shape B</figcaption></figure>
+          <figure><img src="/dye-c.webp" width="751" height="314" loading="lazy" alt="Dye test of shape C, rounded with a flat back. The dye breaks up behind it." /><img src="/cfd-c.webp" width="716" height="396" loading="lazy" alt="CFD of shape C. A slow region trails behind its flat back." /><figcaption>Shape C</figcaption></figure>
+          <p class="note">In the CFD images, red is faster and blue is slower. Each image has its own color scale.</p>
+        </div>
+      </section>
+
+      <section id="rocketry" class="pale">
+        <h3>Club rocketry</h3>
+        <dl>
+          <div><dt>My part</dt><dd>Club president</dd></div>
+          <div><dt>Where</dt><dd>Pierce College Engineering Club</dd></div>
+          <div><dt>When</dt><dd>April 2024</dd></div>
+          <div><dt>Tools</dt><dd>OpenRocket</dd></div>
+        </dl>
+        <div class="body">
+          <p class="lead">I led student rocket builds and modeled flight performance in OpenRocket to help us make design decisions.</p>
+          <p>I also ran timelines, meetings and team roles, and represented the club at events supported by Washington Space Grant.</p>
+          <p>Not every flight worked. This rocket left the pad, then exploded. The cause was too much black powder in the ejection charge, the small charge that pushes the parachute out.</p>
+        </div>
+        <div class="photos flight">
+          <figure><video src="/rocket-launch.mp4" poster="/rocket-launch.webp" width="480" height="852" autoplay muted loop playsinline role="img" aria-label="Looping clip: a rocket lifts off from scrubland and climbs into a cloudy sky on a white smoke trail."></video><figcaption>The launch</figcaption></figure>
+          <figure><img src="/rocket-painting.webp" width="900" height="1200" loading="lazy" alt="Gage in a respirator, safety glasses and gloves holding a can of spray paint." /><figcaption>Painting day</figcaption></figure>
+          <figure><img src="/rocket-finished.webp" width="900" height="1200" loading="lazy" alt="The finished rocket standing on its fins, taller than Gage standing beside it, with a red nose cone, silver body and red fins." /><figcaption>The finished rocket</figcaption></figure>
+          <figure><img src="/rocket-motor.webp" width="750" height="1000" loading="lazy" alt="A hand holding a tube about a foot long, its nozzle half charred black." /><figcaption>The charred motor</figcaption></figure>
+          <figure><img src="/rocket-pieces.webp" width="1600" height="407" loading="lazy" alt="The rocket laid out on gravel in torn sections: nose cone, body tube, inner tube, one fin and a red parachute." /><figcaption>What we collected after the flight</figcaption></figure>
+        </div>
+      </section>
+
+      </div>
+
+      <div class="chapter">
+        <header class="part">
+          <h2>Working On Now</h2>
+          <button class="spin partly" type="button" aria-pressed="true" aria-label="Spin the gear drawing"><pre aria-hidden="true"></pre></button>
+        </header>
+        <nav class="bar" aria-label="Working On Now">
+          <span aria-hidden="true">Working On Now</span>
+          <div class="pick">
+            <button class="here" type="button" aria-expanded="false" aria-controls="working-menu">Cooling Database</button>
+            <div class="menu" id="working-menu">
+              <a href="#database" aria-current="true">Cooling Database</a>
+              <a href="#fsae">Formula SAE</a>
+            </div>
+          </div>
+        </nav>
+
+      <section id="database">
+        <h3>Cooling component database for PACCAR</h3>
+        <dl>
+          <div><dt>My part</dt><dd>Coding and communications lead. I’m designing the database structure.</dd></div>
+          <div><dt>Team</dt><dd>3 people, capstone project</dd></div>
+          <div><dt>Status</dt><dd>In progress, due May 2027</dd></div>
+        </dl>
+        <div class="body">
+          <p class="lead">Cooling component data sits in separate supplier Excel files. We’re replacing them with one database that engineers can draw on for thermal simulations.</p>
+          <div class="flow-chart">
+            <ul><li>Radiators</li><li>Compressors</li><li>Heat exchangers</li><li>Evaporators</li></ul>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.5C50 12.5 50 50 100 50M0 37.5C50 37.5 50 50 100 50M0 62.5C50 62.5 50 50 100 50M0 87.5C50 87.5 50 50 100 50" /></svg>
+            <strong>One database</strong>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H100" /></svg>
+            <span>Thermal simulations</span>
+          </div>
+          <p>The structure is being designed now. The SQL backend and the interface, which will let engineers find a component without writing code, are planned and not built yet.</p>
+        </div>
+      </section>
+
+      <section id="fsae" class="pale">
+        <h3>Formula SAE powertrain</h3>
+        <dl>
+          <div><dt>My part</dt><dd>Powertrain lead. I’m also designing the intake.</dd></div>
+          <div><dt>Status</dt><dd>In progress</dd></div>
+        </dl>
+        <div class="body">
+          <p class="lead">Formula SAE is a competition where student teams design, build and drive a small race car. As our team’s powertrain lead, I supervise my teammates in their engine-related projects and currently am designing the whole intake for our four-cylinder motorcycle engine.</p>
+          <p>That means the restrictor, plenum and runners together. The restrictor is a narrow section that limits how much air the engine can take in, the plenum is the chamber behind it, and the runners are the tubes that carry air to each cylinder.</p>
+        </div>
+        <div class="photos">
+          <figure><img src="/fsae-engine.webp" width="1400" height="1348" loading="lazy" alt="A four-cylinder motorcycle engine on a garage floor, with its four intake funnels, hoses and cables still attached." /><figcaption>The engine, out on the garage floor</figcaption></figure>
+          <figure><img src="/fsae-intake.webp" width="900" height="773" loading="lazy" alt="A tape measure held across one of the round black intake funnels on the carburetors." /><figcaption>Measuring an intake funnel</figcaption></figure>
+          <figure><img src="/fsae-car.webp" width="900" height="773" loading="lazy" alt="The engine sitting in the passenger footwell of a car, with its carburetors and front sprocket showing." /><figcaption>Moving the engine by car</figcaption></figure>
+        </div>
+      </section>
+
+      </div>
+
+      <section id="experience">
+        <h2>Experience, education and skills</h2>
+        <div class="body">
+          <table class="record">
+            <caption>Work and education</caption>
+            <tbody>
+              <tr><th scope="row">BS Mechanical Engineering<span>University of Washington Tacoma</span></th><td>Expected December 2027</td></tr>
+              <tr><th scope="row">Seasonal Sortation Center Warehouse Associate<span>Amazon</span></th><td>August to October 2026</td></tr>
+              <tr><th scope="row">STEM Tutor, 30+ students<span>Pierce College</span></th><td>December 2023 to May 2025</td></tr>
+            </tbody>
+          </table>
+          <table class="record skills">
+            <caption>Skills</caption>
+            <tbody>
+              <tr><th scope="row">Design and analysis</th><td>SolidWorks, Onshape, MATLAB, Simulink, Adams, OpenRocket, LTspice, Bluebeam</td></tr>
+              <tr><th scope="row">Programming</th><td>Python, MATLAB, C++, HTML, G-code</td></tr>
+              <tr><th scope="row">Manufacturing</th><td>Mill, lathe, CNC machining, 3D printing, GD&amp;T, precision measurement</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="blue">
+      <h2>Have an internship opening?</h2>
+      <p><a class="email" href="mailto:pf.gagesmith@gmail.com">pf.gagesmith@gmail.com</a></p>
+      <nav class="links" aria-label="Elsewhere">
+        <a href="https://www.linkedin.com/in/gagesmithmech/">LinkedIn</a>
+        <a href="https://github.com/sudo-chmod-rm">GitHub</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </footer>
+  </body>
+</html>

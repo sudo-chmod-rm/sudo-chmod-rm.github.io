@@ -1,0 +1,11 @@
+node_modules
+dist
+
+# private: phone number, other people's faces, team CAD, labels that stay unpublished, working notes
+resume/
+assets/*
+!assets/gears/
+PROJECT_BRIEF.md
+PRODUCT.md
+DESIGN.md
+.impeccable/
